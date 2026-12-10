@@ -1086,9 +1086,8 @@ function demoData(st){
   if(st.id==="togoshikoen"){
     notices.push({id:"d1",kind:"pre",date:"2026-12-18",title:"BIGディッパー戸越公園店 グランドオープン",body:"12:00オープン予定。\n入場方法は決まりしだいお知らせします。",models:[],images:[demoImg("GRAND OPEN","12.18 FRI 12:00","#ff2e93","#6a1fb0")],at:""},
       {id:"d2",kind:"new",date:"2026-12-18",title:"オープン時のスロット 227台",body:"機種構成は発表後に更新します（デモの見本）",models:[],at:""});
-    return DEMO_STORE[st.id]={v:1,names:[],days:{},posts:{},notices};
   }
-  const R=rng(st.id==="oimachi"?917:4242),nUnits=st.id==="oimachi"?240:220,names=[],units=[];
+  const R=rng(st.id==="oimachi"?917:st.id==="togoshikoen"?1218:4242),nUnits=st.id==="oimachi"?240:st.id==="togoshikoen"?227:220,names=[],units=[];
   const pool=MODEL_POOL.slice().sort(()=>R()-.5);let no=1001,isl=1,inIsl=0;
   for(const m of pool){if(units.length>=nUnits)break;const k=/ジャグラー/.test(m)?8+Math.floor(R()*10):1+Math.floor(R()*6);names.push(m);
     for(let i=0;i<k&&units.length<nUnits;i++){units.push({no,mi:names.length-1,isl,bias:(R()-.5)*600,setH:R()<.08});no++;inIsl++;if(inIsl>=20){isl++;inIsl=0;no=1001+(isl-1)*100}}}
